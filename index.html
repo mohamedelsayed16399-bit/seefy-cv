@@ -1,5 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.svg">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>سيفي - اعمل سيرتك الذاتية في دقايق</title>
 <meta name="description" content="اعمل سيرة ذاتية (CV) شيك بالعربي أو الإنجليزي، 4 قوالب، صورة، وحمّلها PDF مجاناً بدون تسجيل">
@@ -145,7 +147,7 @@ function items(a,ex){return a.filter(function(e){return e.r||e.co}).map(function
 function render(){
  var L=T[D.lang],c=$("cv"),dir=D.lang=="ar"?"rtl":"ltr";c.dir=dir;c.style.setProperty("--c",D.c);c.className="t"+D.t;if(D.t==5)c.style.setProperty("--c","#111");
  var ct=[D.phone,D.email,D.city,D.link].filter(Boolean).map(esc);
- var ph=D.photo?'<img class="ph" src="'+D.photo+'">':"";
+ var ph=D.photo?'<img class="ph" src="'+D.photo+'" alt="">':"";
  var sk=chips(D.skills).map(function(x){return '<span class="chip">'+esc(x)+'</span>'}).join("");
  var lg=chips(D.langs).map(esc).join("<br>");
  var ce=D.certs.split("\n").filter(function(x){return x.trim()}).map(function(x){return "• "+esc(x)}).join("<br>");
@@ -193,4 +195,18 @@ $("tp").onclick=function(){$("main").className="pv";$("tp").className="on";$("te
 window.addEventListener("resize",fit);window.addEventListener("beforeprint",function(){$("cv").style.zoom=1});window.addEventListener("afterprint",fit);
 if(window.matchMedia("(max-width:860px)").matches)$("main").className="ed";else $("main").className="";
 fill();
-</script></body></html>
+</script><script>
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(function(){}); }
+</script>
+<!-- زر تثبيت التطبيق (PWA) -->
+<button id="pwa-install-btn" hidden>تثبيت التطبيق</button>
+<div id="pwa-install-help" hidden>
+  <p><strong>تثبيت يدوي:</strong></p>
+  <ul>
+    <li>أندرويد (Chrome): قائمة ⋮ ← «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</li>
+    <li>آيفون (Safari): زر المشاركة ← «إضافة إلى الشاشة الرئيسية».</li>
+    <li>كمبيوتر (Chrome/Edge): أيقونة التثبيت في شريط العنوان ← «تثبيت».</li>
+  </ul>
+</div>
+<script src="./install.js" defer></script>
+</body></html>
