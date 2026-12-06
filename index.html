@@ -126,7 +126,8 @@ var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 var T={ar:{sum:"نبذة",exp:"الخبرات",edu:"التعليم",sk:"المهارات",lg:"اللغات",ce:"كورسات وشهادات",pj:"مشاريع وإنجازات",ct:"التواصل"},
 en:{sum:"Summary",exp:"Experience",edu:"Education",sk:"Skills",lg:"Languages",ce:"Certificates",pj:"Projects & Achievements",ct:"Contact"}};
-function save(){try{localStorage.setItem(K,JSON.stringify(D))}catch(e){alert("الصورة كبيرة، جرّب صورة أصغر")}}
+function museToast(msg){var t=document.getElementById('muse-toast');if(!t){t=document.createElement('div');t.id='muse-toast';t.setAttribute('role','status');t.style.cssText='position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:12px 20px;border-radius:10px;font-size:15px;z-index:99999;max-width:90vw;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.3)';document.body.appendChild(t);}t.textContent=msg;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(function(){t.style.display='none';},3500);}
+function save(){try{localStorage.setItem(K,JSON.stringify(D))}catch(e){museToast("الصورة كبيرة، جرّب صورة أصغر")}}
 var F=["name","title","phone","email","city","link","sum","skills","langs","certs","proj"];
 F.forEach(function(f){$(f).addEventListener("input",function(){D[f]=$(f).value;upd()})});
 $("lang").onchange=function(){D.lang=this.value;upd()};
@@ -187,7 +188,7 @@ function upd(){jd();save();render();score()}
 $("print").onclick=function(){document.title=(D.name||"CV")+" - CV";window.print()};
 $("exp").onclick=function(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:"application/json"}));a.download="cv-backup.json";a.click()};
 $("imp").onclick=function(){$("impf").click()};
-$("impf").onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);for(var k in o)D[k]=o[k];fill()}catch(e){alert("الملف مش صالح")}};r.readAsText(f)};
+$("impf").onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!o||typeof o!=='object')throw new Error('bad');for(var k in o)D[k]=o[k];fill()}catch(e){museToast("الملف مش صالح")}};r.readAsText(f)};
 $("clear").onclick=function(){if(confirm("تمسح كل البيانات؟")){var t=D.t,c=D.c;D={t:t,c:c,lang:"ar",photo:"",name:"",title:"",phone:"",email:"",city:"",link:"",sum:"",exps:[],edus:[],skills:"",langs:"",certs:"",proj:""};fill()}};
 $("sample").onclick=function(){D.name="أحمد محمد علي";D.title="محاسب أول";D.phone="01012345678";D.email="ahmed@example.com";D.city="الإسكندرية";D.link="linkedin.com/in/ahmed";
  D.sum="محاسب بخبرة 5 سنين في الحسابات العامة والموازنات. بحب الدقة والالتزام بالمواعيد، وعندي خبرة قوية في برامج المحاسبة والإكسل.";
