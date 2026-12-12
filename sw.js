@@ -1,5 +1,5 @@
 // service worker — التحديثات توصل للمستخدم على طول، والأوفلاين لسه شغال
-const CACHE = 'seefy-cv-v8';
+const CACHE = 'seefy-cv-v9';
 const PREFIX = 'seefy-cv-';
 const CORE = ['./', './index.html'];
 function isOwnCache(k) { return k.startsWith(PREFIX) && k !== CACHE; }
