@@ -85,8 +85,10 @@ button,[role="button"],input[type="button"],input[type="submit"],input[type="res
 </style><style id="tap44-sim2">/* sim-fix round 2 batch C: tap targets >=44px (checkbox/range 32px) */button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"]{min-height:44px;min-width:44px}input,select{min-height:44px}input[type="checkbox"],input[type="radio"]{min-width:32px;min-height:32px}input[type="range"]{min-height:32px}input[type="hidden"]{min-height:0;min-width:0}a.btn{display:inline-flex;align-items:center;min-height:44px}.colors i{width:32px;height:32px}</style><style>/* ui-fix 2026-12-12: تنسيق أزرار التثبيت والنسخ الاحتياطي (كانت شكلها خام من المتصفح) */
 #pwa-install-btn{display:block;flex:0 0 auto;align-self:center;width:auto;max-width:320px;margin:18px auto 84px;padding:11px 20px;border:0;border-radius:999px;background:#111827;color:#fff;font-family:inherit;font-size:14px;font-weight:700;min-height:44px;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer}
 #pwa-install-help{display:block;max-width:340px;margin:10px auto 84px;padding:12px 14px;border-radius:12px;background:#fff;color:#111827;box-shadow:0 6px 20px rgba(0,0,0,.18);font-size:14px;line-height:1.7}
+#pwa-install-btn[hidden],#pwa-install-help[hidden]{display:none!important}
 button[onclick^="museExportLS"],button[onclick^="museImportLS"]{min-height:44px;padding:10px 16px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;color:#0f172a;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
 </style>
+
 </head><body>
 <header><h1>📄 سيفي</h1><small>اعمل سيرتك الذاتية في دقايق، مجاناً وبدون تسجيل، وبياناتك على جهازك بس</small></header>
 <div class="tabs"><button id="te" class="on">✏️ تعديل</button><button id="tp">👁️ معاينة</button></div>
